@@ -1,0 +1,243 @@
+#usda 1.0
+(
+    defaultPrim = "HVACUnit"
+    doc = "Precision Air Conditioning (CRAC) unit for server room - 80cm(W) x 190cm(H) x 90cm(D)"
+    metersPerUnit = 0.01
+    upAxis = "Y"
+)
+
+def Xform "HVACUnit" (
+    kind = "component"
+    doc = "CRAC (Computer Room Air Conditioning) unit - 항온항습기"
+)
+{
+    custom string userProperties:description = "Precision Air Conditioning Unit (CRAC)"
+    custom string userProperties:nameKR = "항온항습기"
+    custom string userProperties:coolingCapacity = "30kW"
+    custom string userProperties:dimensions = "800mm x 1900mm x 900mm"
+
+    def Mesh "MainBody"
+    {
+        int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+        int[] faceVertexIndices = [
+            0, 1, 2, 3,
+            4, 5, 6, 7,
+            0, 1, 5, 4,
+            2, 3, 7, 6,
+            0, 3, 7, 4,
+            1, 2, 6, 5
+        ]
+        point3f[] points = [
+            (-40, 0, 0),
+            (40, 0, 0),
+            (40, 190, 0),
+            (-40, 190, 0),
+            (-40, 0, -90),
+            (40, 0, -90),
+            (40, 190, -90),
+            (-40, 190, -90)
+        ]
+        rel material:binding = </HVACUnit/Materials/HVACBody>
+    }
+
+    def Mesh "TopVent"
+    {
+        int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+        int[] faceVertexIndices = [
+            0, 1, 2, 3,
+            4, 5, 6, 7,
+            0, 1, 5, 4,
+            2, 3, 7, 6,
+            0, 3, 7, 4,
+            1, 2, 6, 5
+        ]
+        point3f[] points = [
+            (-38, 190, -5),
+            (38, 190, -5),
+            (38, 192, -5),
+            (-38, 192, -5),
+            (-38, 190, -85),
+            (38, 190, -85),
+            (38, 192, -85),
+            (-38, 192, -85)
+        ]
+        rel material:binding = </HVACUnit/Materials/HVACVent>
+    }
+
+    def Xform "FrontPanel"
+    {
+        def Mesh "UpperVentGrille"
+        {
+            int[] faceVertexCounts = [4]
+            int[] faceVertexIndices = [0, 1, 2, 3]
+            point3f[] points = [
+                (-35, 100, 0.5),
+                (35, 100, 0.5),
+                (35, 185, 0.5),
+                (-35, 185, 0.5)
+            ]
+            rel material:binding = </HVACUnit/Materials/HVACVent>
+        }
+
+        def Mesh "DisplayPanel"
+        {
+            int[] faceVertexCounts = [4]
+            int[] faceVertexIndices = [0, 1, 2, 3]
+            point3f[] points = [
+                (-15, 80, 0.5),
+                (15, 80, 0.5),
+                (15, 95, 0.5),
+                (-15, 95, 0.5)
+            ]
+            rel material:binding = </HVACUnit/Materials/HVACDisplay>
+        }
+
+        def Mesh "LowerVentGrille"
+        {
+            int[] faceVertexCounts = [4]
+            int[] faceVertexIndices = [0, 1, 2, 3]
+            point3f[] points = [
+                (-35, 5, 0.5),
+                (35, 5, 0.5),
+                (35, 70, 0.5),
+                (-35, 70, 0.5)
+            ]
+            rel material:binding = </HVACUnit/Materials/HVACVent>
+        }
+    }
+
+    def Mesh "StatusLED"
+    {
+        int[] faceVertexCounts = [4]
+        int[] faceVertexIndices = [0, 1, 2, 3]
+        point3f[] points = [
+            (20, 85, 0.6),
+            (22, 85, 0.6),
+            (22, 87, 0.6),
+            (20, 87, 0.6)
+        ]
+        rel material:binding = </HVACUnit/Materials/LEDGreen>
+    }
+
+    def Xform "Pipes"
+    {
+        def Mesh "CoolantPipeIn"
+        {
+            int[] faceVertexCounts = [4, 4, 4, 4]
+            int[] faceVertexIndices = [
+                0, 1, 2, 3,
+                4, 5, 6, 7,
+                0, 1, 5, 4,
+                2, 3, 7, 6
+            ]
+            point3f[] points = [
+                (-35, 5, -90),
+                (-32, 5, -90),
+                (-32, 8, -90),
+                (-35, 8, -90),
+                (-35, 5, -110),
+                (-32, 5, -110),
+                (-32, 8, -110),
+                (-35, 8, -110)
+            ]
+            rel material:binding = </HVACUnit/Materials/PipeMetal>
+        }
+
+        def Mesh "CoolantPipeOut"
+        {
+            int[] faceVertexCounts = [4, 4, 4, 4]
+            int[] faceVertexIndices = [
+                0, 1, 2, 3,
+                4, 5, 6, 7,
+                0, 1, 5, 4,
+                2, 3, 7, 6
+            ]
+            point3f[] points = [
+                (-25, 5, -90),
+                (-22, 5, -90),
+                (-22, 8, -90),
+                (-25, 8, -90),
+                (-25, 5, -110),
+                (-22, 5, -110),
+                (-22, 8, -110),
+                (-25, 8, -110)
+            ]
+            rel material:binding = </HVACUnit/Materials/PipeMetal>
+        }
+    }
+
+    def Scope "Materials"
+    {
+        def Material "HVACBody"
+        {
+            token outputs:surface.connect = </HVACUnit/Materials/HVACBody/PBR.outputs:surface>
+
+            def Shader "PBR"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.75, 0.75, 0.73)
+                float inputs:metallic = 0.4
+                float inputs:roughness = 0.35
+                token outputs:surface
+            }
+        }
+
+        def Material "HVACVent"
+        {
+            token outputs:surface.connect = </HVACUnit/Materials/HVACVent/PBR.outputs:surface>
+
+            def Shader "PBR"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.3, 0.3, 0.3)
+                float inputs:metallic = 0.6
+                float inputs:roughness = 0.3
+                token outputs:surface
+            }
+        }
+
+        def Material "HVACDisplay"
+        {
+            token outputs:surface.connect = </HVACUnit/Materials/HVACDisplay/PBR.outputs:surface>
+
+            def Shader "PBR"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.0, 0.0, 0.0)
+                color3f inputs:emissiveColor = (0.0, 0.8, 0.9)
+                float inputs:metallic = 0.0
+                float inputs:roughness = 0.1
+                token outputs:surface
+            }
+        }
+
+        def Material "LEDGreen"
+        {
+            token outputs:surface.connect = </HVACUnit/Materials/LEDGreen/PBR.outputs:surface>
+
+            def Shader "PBR"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.0, 0.0, 0.0)
+                color3f inputs:emissiveColor = (0.0, 1.0, 0.2)
+                float inputs:metallic = 0.0
+                float inputs:roughness = 0.1
+                token outputs:surface
+            }
+        }
+
+        def Material "PipeMetal"
+        {
+            token outputs:surface.connect = </HVACUnit/Materials/PipeMetal/PBR.outputs:surface>
+
+            def Shader "PBR"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.6, 0.6, 0.58)
+                float inputs:metallic = 0.9
+                float inputs:roughness = 0.2
+                token outputs:surface
+            }
+        }
+    }
+}

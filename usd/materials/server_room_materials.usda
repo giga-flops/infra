@@ -1,0 +1,223 @@
+#usda 1.0
+(
+    defaultPrim = "Materials"
+    doc = "Server room material definitions"
+)
+
+def Scope "Materials"
+{
+    def Material "FloorTile"
+    {
+        token outputs:surface.connect = </Materials/FloorTile/PBR.outputs:surface>
+
+        def Shader "PBR"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.85, 0.85, 0.85)
+            float inputs:metallic = 0.0
+            float inputs:roughness = 0.3
+            token outputs:surface
+        }
+    }
+
+    def Material "RaisedFloorPanel"
+    {
+        token outputs:surface.connect = </Materials/RaisedFloorPanel/PBR.outputs:surface>
+
+        def Shader "PBR"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.78, 0.78, 0.76)
+            float inputs:metallic = 0.1
+            float inputs:roughness = 0.4
+            token outputs:surface
+        }
+    }
+
+    def Material "Wall"
+    {
+        token outputs:surface.connect = </Materials/Wall/PBR.outputs:surface>
+
+        def Shader "PBR"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.92, 0.92, 0.90)
+            float inputs:metallic = 0.0
+            float inputs:roughness = 0.6
+            token outputs:surface
+        }
+    }
+
+    def Material "Ceiling"
+    {
+        token outputs:surface.connect = </Materials/Ceiling/PBR.outputs:surface>
+
+        def Shader "PBR"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.95, 0.95, 0.95)
+            float inputs:metallic = 0.0
+            float inputs:roughness = 0.8
+            token outputs:surface
+        }
+    }
+
+    def Material "RackFrame"
+    {
+        token outputs:surface.connect = </Materials/RackFrame/PBR.outputs:surface>
+
+        def Shader "PBR"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.08, 0.08, 0.08)
+            float inputs:metallic = 0.7
+            float inputs:roughness = 0.3
+            token outputs:surface
+        }
+    }
+
+    def Material "RackDoor"
+    {
+        token outputs:surface.connect = </Materials/RackDoor/PBR.outputs:surface>
+
+        def Shader "PBR"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.05, 0.05, 0.05)
+            float inputs:metallic = 0.6
+            float inputs:roughness = 0.2
+            float inputs:opacity = 0.85
+            token outputs:surface
+        }
+    }
+
+    def Material "ServerBody"
+    {
+        token outputs:surface.connect = </Materials/ServerBody/PBR.outputs:surface>
+
+        def Shader "PBR"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.15, 0.15, 0.15)
+            float inputs:metallic = 0.8
+            float inputs:roughness = 0.25
+            token outputs:surface
+        }
+    }
+
+    def Material "ServerFaceplate"
+    {
+        token outputs:surface.connect = </Materials/ServerFaceplate/PBR.outputs:surface>
+
+        def Shader "PBR"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.12, 0.12, 0.12)
+            float inputs:metallic = 0.5
+            float inputs:roughness = 0.35
+            token outputs:surface
+        }
+    }
+
+    def Material "LEDGreen"
+    {
+        token outputs:surface.connect = </Materials/LEDGreen/PBR.outputs:surface>
+
+        def Shader "PBR"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.0, 0.0, 0.0)
+            color3f inputs:emissiveColor = (0.0, 1.0, 0.2)
+            float inputs:metallic = 0.0
+            float inputs:roughness = 0.1
+            token outputs:surface
+        }
+    }
+
+    def Material "LEDBlue"
+    {
+        token outputs:surface.connect = </Materials/LEDBlue/PBR.outputs:surface>
+
+        def Shader "PBR"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.0, 0.0, 0.0)
+            color3f inputs:emissiveColor = (0.1, 0.4, 1.0)
+            float inputs:metallic = 0.0
+            float inputs:roughness = 0.1
+            token outputs:surface
+        }
+    }
+
+    def Material "HVACBody"
+    {
+        token outputs:surface.connect = </Materials/HVACBody/PBR.outputs:surface>
+
+        def Shader "PBR"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.75, 0.75, 0.73)
+            float inputs:metallic = 0.4
+            float inputs:roughness = 0.35
+            token outputs:surface
+        }
+    }
+
+    def Material "HVACVent"
+    {
+        token outputs:surface.connect = </Materials/HVACVent/PBR.outputs:surface>
+
+        def Shader "PBR"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.3, 0.3, 0.3)
+            float inputs:metallic = 0.6
+            float inputs:roughness = 0.3
+            token outputs:surface
+        }
+    }
+
+    def Material "HVACDisplay"
+    {
+        token outputs:surface.connect = </Materials/HVACDisplay/PBR.outputs:surface>
+
+        def Shader "PBR"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.0, 0.0, 0.0)
+            color3f inputs:emissiveColor = (0.0, 0.8, 0.9)
+            float inputs:metallic = 0.0
+            float inputs:roughness = 0.1
+            token outputs:surface
+        }
+    }
+
+    def Material "CableBlack"
+    {
+        token outputs:surface.connect = </Materials/CableBlack/PBR.outputs:surface>
+
+        def Shader "PBR"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.02, 0.02, 0.02)
+            float inputs:metallic = 0.0
+            float inputs:roughness = 0.7
+            token outputs:surface
+        }
+    }
+
+    def Material "LightFixture"
+    {
+        token outputs:surface.connect = </Materials/LightFixture/PBR.outputs:surface>
+
+        def Shader "PBR"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.9, 0.9, 0.9)
+            color3f inputs:emissiveColor = (1.0, 0.98, 0.95)
+            float inputs:metallic = 0.3
+            float inputs:roughness = 0.2
+            token outputs:surface
+        }
+    }
+}

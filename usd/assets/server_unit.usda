@@ -1,0 +1,140 @@
+#usda 1.0
+(
+    defaultPrim = "ServerUnit"
+    doc = "1U server unit - 48.26cm(W) x 4.445cm(H) x 70cm(D)"
+    metersPerUnit = 0.01
+    upAxis = "Y"
+)
+
+def Xform "ServerUnit" (
+    kind = "component"
+    doc = "Standard 1U rack-mount server"
+)
+{
+    custom string userProperties:description = "1U Server Unit"
+    custom string userProperties:rackUnits = "1U"
+
+    def Mesh "Body"
+    {
+        int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+        int[] faceVertexIndices = [
+            0, 1, 2, 3,
+            4, 5, 6, 7,
+            0, 1, 5, 4,
+            2, 3, 7, 6,
+            0, 3, 7, 4,
+            1, 2, 6, 5
+        ]
+        point3f[] points = [
+            (-24.13, 0, 0),
+            (24.13, 0, 0),
+            (24.13, 4.445, 0),
+            (-24.13, 4.445, 0),
+            (-24.13, 0, -70),
+            (24.13, 0, -70),
+            (24.13, 4.445, -70),
+            (-24.13, 4.445, -70)
+        ]
+        rel material:binding = </ServerUnit/Materials/ServerBody>
+    }
+
+    def Mesh "Faceplate"
+    {
+        int[] faceVertexCounts = [4]
+        int[] faceVertexIndices = [0, 1, 2, 3]
+        point3f[] points = [
+            (-23.5, 0.3, 0.1),
+            (23.5, 0.3, 0.1),
+            (23.5, 4.145, 0.1),
+            (-23.5, 4.145, 0.1)
+        ]
+        rel material:binding = </ServerUnit/Materials/ServerFaceplate>
+    }
+
+    def Mesh "PowerLED"
+    {
+        int[] faceVertexCounts = [4]
+        int[] faceVertexIndices = [0, 1, 2, 3]
+        point3f[] points = [
+            (-22.0, 1.8, 0.15),
+            (-21.5, 1.8, 0.15),
+            (-21.5, 2.6, 0.15),
+            (-22.0, 2.6, 0.15)
+        ]
+        rel material:binding = </ServerUnit/Materials/LEDGreen>
+    }
+
+    def Mesh "ActivityLED"
+    {
+        int[] faceVertexCounts = [4]
+        int[] faceVertexIndices = [0, 1, 2, 3]
+        point3f[] points = [
+            (-20.5, 1.8, 0.15),
+            (-20.0, 1.8, 0.15),
+            (-20.0, 2.6, 0.15),
+            (-20.5, 2.6, 0.15)
+        ]
+        rel material:binding = </ServerUnit/Materials/LEDBlue>
+    }
+
+    def Scope "Materials"
+    {
+        def Material "ServerBody"
+        {
+            token outputs:surface.connect = </ServerUnit/Materials/ServerBody/PBR.outputs:surface>
+
+            def Shader "PBR"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.15, 0.15, 0.15)
+                float inputs:metallic = 0.8
+                float inputs:roughness = 0.25
+                token outputs:surface
+            }
+        }
+
+        def Material "ServerFaceplate"
+        {
+            token outputs:surface.connect = </ServerUnit/Materials/ServerFaceplate/PBR.outputs:surface>
+
+            def Shader "PBR"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.12, 0.12, 0.12)
+                float inputs:metallic = 0.5
+                float inputs:roughness = 0.35
+                token outputs:surface
+            }
+        }
+
+        def Material "LEDGreen"
+        {
+            token outputs:surface.connect = </ServerUnit/Materials/LEDGreen/PBR.outputs:surface>
+
+            def Shader "PBR"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.0, 0.0, 0.0)
+                color3f inputs:emissiveColor = (0.0, 1.0, 0.2)
+                float inputs:metallic = 0.0
+                float inputs:roughness = 0.1
+                token outputs:surface
+            }
+        }
+
+        def Material "LEDBlue"
+        {
+            token outputs:surface.connect = </ServerUnit/Materials/LEDBlue/PBR.outputs:surface>
+
+            def Shader "PBR"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.0, 0.0, 0.0)
+                color3f inputs:emissiveColor = (0.1, 0.4, 1.0)
+                float inputs:metallic = 0.0
+                float inputs:roughness = 0.1
+                token outputs:surface
+            }
+        }
+    }
+}

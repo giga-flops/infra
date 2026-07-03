@@ -1,0 +1,526 @@
+#usda 1.0
+(
+    defaultPrim = "ServerRoom"
+    doc = """Server Room Scene - 서버실
+    Room: 10m(W) x 3m(H) x 8m(D)
+    Contains: 8 server racks (2 rows of 4), 2 HVAC/CRAC units
+    Raised floor with 30cm plenum space
+    """
+    metersPerUnit = 0.01
+    upAxis = "Y"
+    timeCodesPerSecond = 24
+    startTimeCode = 0
+    endTimeCode = 240
+)
+
+def Xform "ServerRoom" (
+    kind = "assembly"
+)
+{
+    custom string userProperties:facility = "Data Center"
+    custom string userProperties:roomDimensions = "10m x 3m x 8m"
+    custom string userProperties:rackCount = "8"
+    custom string userProperties:hvacCount = "2"
+
+    def Xform "Room"
+    {
+        def Mesh "ConcreteFloor"
+        {
+            int[] faceVertexCounts = [4]
+            int[] faceVertexIndices = [0, 1, 2, 3]
+            point3f[] points = [
+                (-500, 0, 400),
+                (500, 0, 400),
+                (500, 0, -400),
+                (-500, 0, -400)
+            ]
+            normal3f[] normals = [(0, 1, 0)]
+            rel material:binding = </ServerRoom/Materials/ConcreteFloor>
+        }
+
+        def Mesh "RaisedFloor"
+        {
+            int[] faceVertexCounts = [4]
+            int[] faceVertexIndices = [0, 1, 2, 3]
+            point3f[] points = [
+                (-500, 30, 400),
+                (500, 30, 400),
+                (500, 30, -400),
+                (-500, 30, -400)
+            ]
+            normal3f[] normals = [(0, 1, 0)]
+            rel material:binding = </ServerRoom/Materials/RaisedFloor>
+        }
+
+        def Xform "FloorTiles"
+        {
+            def Mesh "Tile_0_0"
+            {
+                int[] faceVertexCounts = [4]
+                int[] faceVertexIndices = [0, 1, 2, 3]
+                point3f[] points = [
+                    (-500, 30.1, 400),
+                    (-440, 30.1, 400),
+                    (-440, 30.1, 340),
+                    (-500, 30.1, 340)
+                ]
+                rel material:binding = </ServerRoom/Materials/FloorTilePerforated>
+            }
+
+            def Mesh "ColdAisleTile1"
+            {
+                int[] faceVertexCounts = [4]
+                int[] faceVertexIndices = [0, 1, 2, 3]
+                point3f[] points = [
+                    (-250, 30.1, 200),
+                    (250, 30.1, 200),
+                    (250, 30.1, 100),
+                    (-250, 30.1, 100)
+                ]
+                rel material:binding = </ServerRoom/Materials/FloorTilePerforated>
+            }
+
+            def Mesh "ColdAisleTile2"
+            {
+                int[] faceVertexCounts = [4]
+                int[] faceVertexIndices = [0, 1, 2, 3]
+                point3f[] points = [
+                    (-250, 30.1, -100),
+                    (250, 30.1, -100),
+                    (250, 30.1, -200),
+                    (-250, 30.1, -200)
+                ]
+                rel material:binding = </ServerRoom/Materials/FloorTilePerforated>
+            }
+        }
+
+        def Mesh "WallNorth"
+        {
+            int[] faceVertexCounts = [4]
+            int[] faceVertexIndices = [0, 1, 2, 3]
+            point3f[] points = [
+                (-500, 0, -400),
+                (500, 0, -400),
+                (500, 300, -400),
+                (-500, 300, -400)
+            ]
+            rel material:binding = </ServerRoom/Materials/Wall>
+        }
+
+        def Mesh "WallSouth"
+        {
+            int[] faceVertexCounts = [4]
+            int[] faceVertexIndices = [0, 1, 2, 3]
+            point3f[] points = [
+                (-500, 0, 400),
+                (500, 0, 400),
+                (500, 300, 400),
+                (-500, 300, 400)
+            ]
+            rel material:binding = </ServerRoom/Materials/Wall>
+        }
+
+        def Mesh "WallEast"
+        {
+            int[] faceVertexCounts = [4]
+            int[] faceVertexIndices = [0, 1, 2, 3]
+            point3f[] points = [
+                (500, 0, -400),
+                (500, 0, 400),
+                (500, 300, 400),
+                (500, 300, -400)
+            ]
+            rel material:binding = </ServerRoom/Materials/Wall>
+        }
+
+        def Mesh "WallWest"
+        {
+            int[] faceVertexCounts = [4]
+            int[] faceVertexIndices = [0, 1, 2, 3]
+            point3f[] points = [
+                (-500, 0, -400),
+                (-500, 0, 400),
+                (-500, 300, 400),
+                (-500, 300, -400)
+            ]
+            rel material:binding = </ServerRoom/Materials/Wall>
+        }
+
+        def Mesh "Ceiling"
+        {
+            int[] faceVertexCounts = [4]
+            int[] faceVertexIndices = [0, 1, 2, 3]
+            point3f[] points = [
+                (-500, 300, 400),
+                (500, 300, 400),
+                (500, 300, -400),
+                (-500, 300, -400)
+            ]
+            normal3f[] normals = [(0, -1, 0)]
+            rel material:binding = </ServerRoom/Materials/Ceiling>
+        }
+    }
+
+    def Xform "RackRow_A" (
+        doc = "Front row of server racks (Cold aisle facing)"
+    )
+    {
+        def Xform "Rack_A1" (
+            references = @./assets/server_rack.usda@</ServerRack>
+        )
+        {
+            double3 xformOp:translate = (-225, 30, 50)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+            custom string userProperties:rackId = "A1"
+        }
+
+        def Xform "Rack_A2" (
+            references = @./assets/server_rack.usda@</ServerRack>
+        )
+        {
+            double3 xformOp:translate = (-75, 30, 50)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+            custom string userProperties:rackId = "A2"
+        }
+
+        def Xform "Rack_A3" (
+            references = @./assets/server_rack.usda@</ServerRack>
+        )
+        {
+            double3 xformOp:translate = (75, 30, 50)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+            custom string userProperties:rackId = "A3"
+        }
+
+        def Xform "Rack_A4" (
+            references = @./assets/server_rack.usda@</ServerRack>
+        )
+        {
+            double3 xformOp:translate = (225, 30, 50)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+            custom string userProperties:rackId = "A4"
+        }
+    }
+
+    def Xform "RackRow_B" (
+        doc = "Back row of server racks (Hot aisle facing)"
+    )
+    {
+        def Xform "Rack_B1" (
+            references = @./assets/server_rack.usda@</ServerRack>
+        )
+        {
+            double3 xformOp:translate = (-225, 30, -50)
+            float xformOp:rotateY = 180
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateY"]
+            custom string userProperties:rackId = "B1"
+        }
+
+        def Xform "Rack_B2" (
+            references = @./assets/server_rack.usda@</ServerRack>
+        )
+        {
+            double3 xformOp:translate = (-75, 30, -50)
+            float xformOp:rotateY = 180
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateY"]
+            custom string userProperties:rackId = "B2"
+        }
+
+        def Xform "Rack_B3" (
+            references = @./assets/server_rack.usda@</ServerRack>
+        )
+        {
+            double3 xformOp:translate = (75, 30, -50)
+            float xformOp:rotateY = 180
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateY"]
+            custom string userProperties:rackId = "B3"
+        }
+
+        def Xform "Rack_B4" (
+            references = @./assets/server_rack.usda@</ServerRack>
+        )
+        {
+            double3 xformOp:translate = (225, 30, -50)
+            float xformOp:rotateY = 180
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateY"]
+            custom string userProperties:rackId = "B4"
+        }
+    }
+
+    def Xform "HVAC_Units" (
+        doc = "Precision air conditioning (CRAC) units - 항온항습기"
+    )
+    {
+        def Xform "HVAC_1" (
+            references = @./assets/hvac_unit.usda@</HVACUnit>
+        )
+        {
+            double3 xformOp:translate = (-420, 30, 0)
+            float xformOp:rotateY = 90
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateY"]
+            custom string userProperties:unitId = "HVAC-01"
+            custom string userProperties:zone = "West"
+        }
+
+        def Xform "HVAC_2" (
+            references = @./assets/hvac_unit.usda@</HVACUnit>
+        )
+        {
+            double3 xformOp:translate = (420, 30, 0)
+            float xformOp:rotateY = -90
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateY"]
+            custom string userProperties:unitId = "HVAC-02"
+            custom string userProperties:zone = "East"
+        }
+    }
+
+    def Xform "Lighting"
+    {
+        def Xform "CeilingLight_1"
+        {
+            double3 xformOp:translate = (-200, 290, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+
+            def RectLight "Light"
+            {
+                float inputs:intensity = 5000
+                float inputs:width = 120
+                float inputs:height = 30
+                color3f inputs:color = (1.0, 0.98, 0.95)
+            }
+
+            def Mesh "Fixture"
+            {
+                int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+                int[] faceVertexIndices = [
+                    0, 1, 2, 3,
+                    4, 5, 6, 7,
+                    0, 1, 5, 4,
+                    2, 3, 7, 6,
+                    0, 3, 7, 4,
+                    1, 2, 6, 5
+                ]
+                point3f[] points = [
+                    (-62, -3, -17),
+                    (62, -3, -17),
+                    (62, 0, -17),
+                    (-62, 0, -17),
+                    (-62, -3, 17),
+                    (62, -3, 17),
+                    (62, 0, 17),
+                    (-62, 0, 17)
+                ]
+                rel material:binding = </ServerRoom/Materials/LightFixture>
+            }
+        }
+
+        def Xform "CeilingLight_2"
+        {
+            double3 xformOp:translate = (0, 290, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+
+            def RectLight "Light"
+            {
+                float inputs:intensity = 5000
+                float inputs:width = 120
+                float inputs:height = 30
+                color3f inputs:color = (1.0, 0.98, 0.95)
+            }
+
+            def Mesh "Fixture"
+            {
+                int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+                int[] faceVertexIndices = [
+                    0, 1, 2, 3,
+                    4, 5, 6, 7,
+                    0, 1, 5, 4,
+                    2, 3, 7, 6,
+                    0, 3, 7, 4,
+                    1, 2, 6, 5
+                ]
+                point3f[] points = [
+                    (-62, -3, -17),
+                    (62, -3, -17),
+                    (62, 0, -17),
+                    (-62, 0, -17),
+                    (-62, -3, 17),
+                    (62, -3, 17),
+                    (62, 0, 17),
+                    (-62, 0, 17)
+                ]
+                rel material:binding = </ServerRoom/Materials/LightFixture>
+            }
+        }
+
+        def Xform "CeilingLight_3"
+        {
+            double3 xformOp:translate = (200, 290, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+
+            def RectLight "Light"
+            {
+                float inputs:intensity = 5000
+                float inputs:width = 120
+                float inputs:height = 30
+                color3f inputs:color = (1.0, 0.98, 0.95)
+            }
+
+            def Mesh "Fixture"
+            {
+                int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+                int[] faceVertexIndices = [
+                    0, 1, 2, 3,
+                    4, 5, 6, 7,
+                    0, 1, 5, 4,
+                    2, 3, 7, 6,
+                    0, 3, 7, 4,
+                    1, 2, 6, 5
+                ]
+                point3f[] points = [
+                    (-62, -3, -17),
+                    (62, -3, -17),
+                    (62, 0, -17),
+                    (-62, 0, -17),
+                    (-62, -3, 17),
+                    (62, -3, 17),
+                    (62, 0, 17),
+                    (-62, 0, 17)
+                ]
+                rel material:binding = </ServerRoom/Materials/LightFixture>
+            }
+        }
+
+        def DomeLight "AmbientLight"
+        {
+            float inputs:intensity = 500
+            color3f inputs:color = (0.9, 0.95, 1.0)
+        }
+    }
+
+    def Xform "Cameras"
+    {
+        def Camera "Overview"
+        {
+            double3 xformOp:translate = (600, 250, 600)
+            float3 xformOp:rotateXYZ = (-25, 40, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+            float focalLength = 24
+            float horizontalAperture = 36
+        }
+
+        def Camera "AisleView"
+        {
+            double3 xformOp:translate = (0, 180, 350)
+            float3 xformOp:rotateXYZ = (-10, 0, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+            float focalLength = 18
+            float horizontalAperture = 36
+        }
+
+        def Camera "RackCloseup"
+        {
+            double3 xformOp:translate = (-225, 130, 200)
+            float3 xformOp:rotateXYZ = (0, 0, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+            float focalLength = 35
+            float horizontalAperture = 36
+        }
+
+        def Camera "HVACView"
+        {
+            double3 xformOp:translate = (-300, 120, 100)
+            float3 xformOp:rotateXYZ = (0, -60, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+            float focalLength = 28
+            float horizontalAperture = 36
+        }
+    }
+
+    def Scope "Materials"
+    {
+        def Material "ConcreteFloor"
+        {
+            token outputs:surface.connect = </ServerRoom/Materials/ConcreteFloor/PBR.outputs:surface>
+
+            def Shader "PBR"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.5, 0.5, 0.48)
+                float inputs:metallic = 0.0
+                float inputs:roughness = 0.8
+                token outputs:surface
+            }
+        }
+
+        def Material "RaisedFloor"
+        {
+            token outputs:surface.connect = </ServerRoom/Materials/RaisedFloor/PBR.outputs:surface>
+
+            def Shader "PBR"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.78, 0.78, 0.76)
+                float inputs:metallic = 0.1
+                float inputs:roughness = 0.4
+                token outputs:surface
+            }
+        }
+
+        def Material "FloorTilePerforated"
+        {
+            token outputs:surface.connect = </ServerRoom/Materials/FloorTilePerforated/PBR.outputs:surface>
+
+            def Shader "PBR"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.7, 0.7, 0.68)
+                float inputs:metallic = 0.2
+                float inputs:roughness = 0.5
+                token outputs:surface
+            }
+        }
+
+        def Material "Wall"
+        {
+            token outputs:surface.connect = </ServerRoom/Materials/Wall/PBR.outputs:surface>
+
+            def Shader "PBR"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.92, 0.92, 0.90)
+                float inputs:metallic = 0.0
+                float inputs:roughness = 0.6
+                token outputs:surface
+            }
+        }
+
+        def Material "Ceiling"
+        {
+            token outputs:surface.connect = </ServerRoom/Materials/Ceiling/PBR.outputs:surface>
+
+            def Shader "PBR"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.95, 0.95, 0.95)
+                float inputs:metallic = 0.0
+                float inputs:roughness = 0.8
+                token outputs:surface
+            }
+        }
+
+        def Material "LightFixture"
+        {
+            token outputs:surface.connect = </ServerRoom/Materials/LightFixture/PBR.outputs:surface>
+
+            def Shader "PBR"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.9, 0.9, 0.9)
+                color3f inputs:emissiveColor = (1.0, 0.98, 0.95)
+                float inputs:metallic = 0.3
+                float inputs:roughness = 0.2
+                token outputs:surface
+            }
+        }
+    }
+}
